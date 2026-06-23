@@ -23,4 +23,8 @@ public class Player {
     @NotBlank(message = "Player name is required")
     @Column(nullable = false)
     private String name;
+
+    // TODO: FEAT-SCORE-3 - Ajouter un champ 'score' pour stocker le score du joueur
+    // Consigne: Utiliser @Column(nullable = false, columnDefinition = "INT DEFAULT 0")
+    // Exemple: private Integer score = 0;
 }

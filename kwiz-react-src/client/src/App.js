@@ -35,6 +35,14 @@ function App() {
     navigate("/results");
   };
 
+  // TODO: FEAT-SCORE-7 - Ajouter une fonction pour sauvegarder le score dans le backend
+  // Consigne:
+  // 1. Créer une fonction async saveScore(name, score)
+  // 2. Utiliser fetch avec la méthode PUT vers /api/players/{name}/score?score={score}
+  // 3. Gérer les erreurs avec try/catch
+  // 4. Appeler cette fonction dans finishGame après avoir mis à jour le score
+  // Indice: Utiliser encodeURIComponent(name) pour gérer les noms avec espaces
+
   return (
     <div className="App h-100">
       <div className="container">

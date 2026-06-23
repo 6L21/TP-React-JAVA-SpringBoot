@@ -10,6 +10,14 @@ function ResultsComponent(props) {
       .then((r) => r.json())
       .then((d) => setGif(d.data.images.original.url))
       .catch(() => {});
+
+    // TODO: FEAT-SCORE-8 - Sauvegarder le score dans le backend au chargement de la page
+    // Consigne:
+    // 1. Vérifier que playerName et score existent
+    // 2. Faire un fetch PUT vers /api/players/{playerName}/score?score={score}
+    // 3. Utiliser encodeURIComponent(playerName) pour gérer les noms avec espaces
+    // 4. Gérer les erreurs avec .catch()
+    // Indice: Utiliser useEffect avec [playerName, score] comme dépendances
   }, []);
 
   return (

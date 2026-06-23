@@ -11,6 +11,11 @@ import java.util.List;
 
 /**
  * Initialise la base de données avec des questions de démo si elle est vide.
+ * 
+ * TODO: FEAT-SCORE-2 - Avant de démarrer l'application, exécuter cette commande SQL dans MariaDB:
+ * ALTER TABLE players ADD COLUMN score INT DEFAULT 0;
+ * 
+ * Cette commande ajoute la colonne 'score' nécessaire pour stocker le score des joueurs.
  */
 @Slf4j
 @Component
