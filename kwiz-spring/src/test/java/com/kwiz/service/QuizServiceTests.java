@@ -148,7 +148,21 @@ public class QuizServiceTests {
     @Test
     @DisplayName("Should return all questions ordered by index")
     void testGetAllQuestions_ReturnsList() {
-        // TODO 7.1a — Implémenter ce test (voir pattern ci-dessus)
+        Question q1 = new Question();
+        q1.setQuestion("Q1?");
+        q1.setOrderIndex(1);
+        Question q2 = new Question();
+        q2.setQuestion("Q2?");
+        q2.setOrderIndex(2);
+
+        when(questionRepository.findAllByOrderByOrderIndexAsc())
+                .thenReturn(List.of(q1, q2));
+
+        List<Question> result = quizService.getAllQuestions();
+        
+        assertEquals(2, result.size());
+        assertEquals("Q1?", result.get(0).getQuestion());
+        verify(questionRepository, times(1)).findAllByOrderByOrderIndexAsc();
     }
 
     /**
@@ -161,7 +175,17 @@ public class QuizServiceTests {
     @Test
     @DisplayName("Should return true when answer is in options")
     void testIsValidAnswer_AnswerInOptions() {
-        // TODO 7.1b — Implémenter ce test
+        Long questionId = 1L;
+        Question mockQuestion = new Question();
+        mockQuestion.setId(questionId);
+        mockQuestion.setOptions(List.of("Paris", "Lyon"));
+        
+        when(questionRepository.findById(questionId))
+                .thenReturn(Optional.of(mockQuestion));
+
+        assertTrue(quizService.isValidAnswer(questionId, "Paris"));
+        assertTrue(quizService.isValidAnswer(questionId, "Lyon"));
+        assertFalse(quizService.isValidAnswer(questionId, "Berlin"));
     }
 
     /**
@@ -174,6 +198,14 @@ public class QuizServiceTests {
     @Test
     @DisplayName("Should return false when answer is null")
     void testIsValidAnswer_NullAnswer() {
-        // TODO 7.1c — Implémenter ce test
+        Long questionId = 1L;
+        Question mockQuestion = new Question();
+        mockQuestion.setId(questionId);
+        mockQuestion.setOptions(List.of("Paris", "Lyon"));
+        
+        when(questionRepository.findById(questionId))
+                .thenReturn(Optional.of(mockQuestion));
+
+        assertFalse(quizService.isValidAnswer(questionId, null)); 
     }
 }

@@ -11,17 +11,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * TODO 3.1: Global Exception Handler
- * 
- * Concepts:
- * - @RestControllerAdvice: Centralise le handling d'exceptions
- * - Retourne des erreurs JSON structurées
- * - Utilise les codes HTTP appropriés (400, 404, 500, etc.)
+ * Global Exception Handler pour le monojoueur.
+ * Centralise le handling des exceptions et retourne des erreurs JSON structurées.
+ * Utilise les codes HTTP appropriés (400, 404, 500, etc.).
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // TODO 3.1: Gérer les erreurs de validation
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
             MethodArgumentNotValidException ex) {
@@ -40,7 +36,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    // TODO 3.1: Gérer les erreurs métier (question non trouvée, etc.)
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleResourceNotFoundException(
             ResourceNotFoundException ex) {
@@ -52,19 +47,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
-    // TODO 3.4: Gérer les tentatives de triche
-    @ExceptionHandler(CheatingAttemptException.class)
-    public ResponseEntity<Map<String, String>> handleCheatingAttempt(
-            CheatingAttemptException ex) {
-        
-        Map<String, String> error = new HashMap<>();
-        error.put("status", "forbidden");
-        error.put("message", ex.getMessage());
-
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
-    }
-
-    // TODO 3.5: Catch-all pour les erreurs inattendues
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGenericException(Exception ex) {
         Map<String, String> error = new HashMap<>();

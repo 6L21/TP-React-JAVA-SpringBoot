@@ -9,17 +9,10 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 /**
- * TODO 1.4: Entité JPA pour les réponses des joueurs
- * 
- * Concepts:
- * - @ManyToOne: Relation vers Player et Question
- * - @JoinColumn: Création des clés étrangères
- * - responseTime: Pour calculer les bonus temps (TODO 4.1)
- * - isCorrect: Flag calculé automatiquement
+ * Entité JPA pour les réponses (version monojoueur).
  */
 @Entity
-@Table(name = "answers", 
-       uniqueConstraints = @UniqueConstraint(columnNames = {"player_id", "question_id"}))
+@Table(name = "answers")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -30,10 +23,6 @@ public class Answer {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "player_id", nullable = false)
-    private Player player;
-
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
 
@@ -42,19 +31,13 @@ public class Answer {
     private String playerAnswer;
 
     @Column(nullable = false)
-    private LocalDateTime answeredAt;
-
-    // TODO 1.4: Ajouter calcul automatique de isCorrect
-    @Column(nullable = false)
     private Boolean isCorrect;
 
-    // TODO 4.1: Ajouter responseTime pour bonus temps
-    @Column(nullable = true)
-    private Long responseTimeMs; // Temps en millisecondes
+    @Column(nullable = false)
+    private LocalDateTime answeredAt;
 
     @PrePersist
     protected void onCreate() {
         answeredAt = LocalDateTime.now();
-        // isCorrect est calculé et affecté par GameService avant la persistance
     }
 }

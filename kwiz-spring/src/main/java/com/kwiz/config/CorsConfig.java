@@ -5,12 +5,8 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * TODO 2.1: Configuration CORS
- * 
- * Concepts:
- * - CORS: Cross-Origin Resource Sharing
- * - Permet au frontend React (localhost:3000) d'accéder au backend (localhost:8080)
- * - Sans ça: "Access-Control-Allow-Origin" error
+ * Configuration CORS pour permettre au frontend React (localhost:3000) 
+ * d'accéder au backend (localhost:8080).
  */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {

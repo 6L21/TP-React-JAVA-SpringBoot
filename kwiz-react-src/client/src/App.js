@@ -17,26 +17,17 @@ function App() {
   const navigate = useNavigate();
 
   const startGame = async (name) => {
-    // TODO 4.1 — Démarrer une partie : charger les questions depuis l'API et naviguer
-    //
-    // Étapes :
-    //   1. Stocker le nom du joueur avec setPlayerName(name || "Player")
-    //   2. Faire un fetch("/api/questions") et récupérer le JSON (await res.json())
-    //   3. Normaliser les options : data.map((q) => ({ ...q, options: tryParseOptions(q.options) }))
-    //   4. Stocker les questions avec setQuestions(normalized)
-    //   5. Naviguer vers "/questions" avec navigate("/questions")
-    //   6. Entourer d'un try/catch : en cas d'erreur, console.error + alert("Impossible de charger les questions")
     setPlayerName(name);
-      try {
-        const res = await fetch("/api/questions");
-        const data = await res.json();
-        const normalized = data.map((q) => ({ ...q, options: tryParseOptions(q.options) }));
-        setQuestions(normalized);
-        navigate("/questions");
-      } catch (e) {
-        console.error("Failed to load questions:", e);
-        alert("Impossible de charger les questions");
-      }
+    try {
+      const res = await fetch("/api/questions");
+      const data = await res.json();
+      const normalized = data.map((q) => ({ ...q, options: tryParseOptions(q.options) }));
+      setQuestions(normalized);
+      navigate("/questions");
+    } catch (e) {
+      console.error("Failed to load questions:", e);
+      alert("Impossible de charger les questions");
+    }
   };
 
   const finishGame = (calculatedScore) => {

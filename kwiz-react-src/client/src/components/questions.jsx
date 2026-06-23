@@ -36,25 +36,10 @@ function QuestionsComponent(props) {
   }
 
   const handleSelect = (q, opt) => {
-    // TODO 4.2 — Enregistrer la réponse sélectionnée pour une question
-    //
-    // selectedAnswers est un objet { [id_question]: "réponse_choisie" }
-    // Mettre à jour l'état en conservant les réponses déjà sélectionnées :
-    //   setSelectedAnswers((prev) => ({ ...prev, [q.id]: opt }));
     setSelectedAnswers((prev) => ({ ...prev, [q.id]: opt }));
   };
 
   const handleSubmit = () => {
-    // TODO 4.3 — Calculer le score et terminer la partie
-    //
-    // Étapes :
-    //   1. Initialiser un compteur score = 0
-    //   2. Parcourir questions (for...of) :
-    //        si selectedAnswers[q.id] === q.correctAnswer, incrémenter score
-    //   3. Appeler onFinish(score) pour transmettre le score à App.js
-    //
-    // Note : onFinish est passé en prop depuis App.js (finishGame)
-    //        Il stocke le score et navigue vers "/results"
     let score = 0;
     for (const q of questions) {
       if (selectedAnswers[q.id] === q.correctAnswer) {

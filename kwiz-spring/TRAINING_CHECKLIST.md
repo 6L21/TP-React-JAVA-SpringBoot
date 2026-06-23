@@ -249,18 +249,22 @@ Client (React) → Controller → Service → Repository → BDD
   - `@Convert(converter = JsonListConverter.class)` : sérialise `List<String>` en JSON dans une colonne TEXT
   - `@NotBlank` / `@NotEmpty` : contraintes de validation Bean Validation (activées par `@Valid` dans le controller)
   - **Question entretien :** *Quelle est la différence entre `@Entity` et `@Table` ?*
+  Réponse : @Entity sert à créer une classe dans SpringBoot là ou @Table sert à transformer cette classe en table de donnée via les ORM
 
 - [ ] **Repositories** — `QuestionRepository`, `PlayerRepository`, `AnswerRepository`
   - Étendent `JpaRepository<T, ID>` → CRUD gratuit (`save`, `findById`, `delete`, `count`, …)
   - Spring Data dérive les requêtes depuis le nom de la méthode : `findAllByOrderByOrderIndexAsc()`
   - `@Query("SELECT q FROM Question q WHERE … :keyword …")` → JPQL paramétrée (anti-injection)
   - **Question entretien :** *Pourquoi utiliser `:keyword` plutôt que de concaténer une String ?*
+Réponse : :keyword sert à encapsuler la réponse de l'utilisateur et à l'insérer dans un chaine de caratère au lieu de directement exposer la BDD à l'input. Cela empèche les injections SQL
 
 - [ ] **Services** — `QuizService`, `GameService`, `PlayerService`
   - `@Service` : bean Spring géré par le conteneur IoC
   - `@Transactional` : garantit qu'un ensemble d'opérations BDD est atomique (tout ou rien)
   - `@Transactional(readOnly = true)` : optimisation pour les requêtes de lecture (pas de flush)
   - **Question entretien :** *Que se passe-t-il si une méthode `@Transactional` lève une exception ?*
+Réponse : 
+
 
 - [ ] **Controllers** — `QuizController`, `GameController`
   - `@RestController` = `@Controller` + `@ResponseBody` (sérialise automatiquement en JSON)

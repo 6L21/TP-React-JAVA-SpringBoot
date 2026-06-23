@@ -54,7 +54,11 @@ public class QuizControllerTests {
     @Test
     @DisplayName("GET /api/questions → 200 avec la liste des questions")
     void testGetAllQuestions_Returns200() throws Exception {
-        // TODO 7.2a — Implémenter ce test (voir Étapes ci-dessus)
+        Question q = new Question(1L, "Capitale ?", List.of("Paris", "Lyon", "Marseille"), "Paris", 1);
+        when(quizService.getAllQuestions()).thenReturn(List.of(q));
+        mockMvc.perform(get("/api/questions"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].question").value("Capitale ?"));
     }
 
     /**
@@ -69,7 +73,10 @@ public class QuizControllerTests {
     @Test
     @DisplayName("GET /api/questions/1/validate/Paris → {correct: true}")
     void testValidateAnswer_Correct() throws Exception {
-        // TODO 7.2b — Implémenter ce test
+        when(quizService.isCorrectAnswer(1L, "Paris")).thenReturn(true);
+        mockMvc.perform(get("/api/questions/1/validate/Paris"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.correct").value(true));
     }
 
     /**
@@ -80,6 +87,9 @@ public class QuizControllerTests {
     @Test
     @DisplayName("GET /api/questions/1/validate/Lyon → {correct: false}")
     void testValidateAnswer_Incorrect() throws Exception {
-        // TODO 7.2c — Implémenter ce test
+        when(quizService.isCorrectAnswer(1L, "Lyon")).thenReturn(false);
+        mockMvc.perform(get("/api/questions/1/validate/Lyon"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.correct").value(false));
     }
 }
