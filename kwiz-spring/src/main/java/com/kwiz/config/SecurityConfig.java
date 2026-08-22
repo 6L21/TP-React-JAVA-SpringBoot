@@ -36,6 +36,8 @@ public class SecurityConfig {
             .requestMatchers("/", "/index.html").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/questions/**").permitAll()
             .requestMatchers(HttpMethod.POST, "/api/questions/**").hasRole("ADMIN")
+            .requestMatchers("/api/players/**").permitAll()
+            .requestMatchers("/api/answers/**").permitAll()
             .anyRequest().authenticated())
         .httpBasic(Customizer.withDefaults());
 

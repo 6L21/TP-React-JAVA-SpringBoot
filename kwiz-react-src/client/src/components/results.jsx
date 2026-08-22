@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function ResultsComponent(props) {
   const { playerName, score } = props;
   const [gif, setGif] = useState("");
+  // Empêche le double envoi du PUT en dev (React 18 StrictMode monte/démonte
+  // puis remonte les composants, ce qui déclenche useEffect deux fois).
+  const scoreSavedRef = useRef(false);
 
   useEffect(() => {
     // optional: fetch a celebratory gif
@@ -11,14 +15,25 @@ function ResultsComponent(props) {
       .then((d) => setGif(d.data.images.original.url))
       .catch(() => {});
 
-    // TODO: FEAT-SCORE-8 - Sauvegarder le score dans le backend au chargement de la page
-    // Consigne:
-    // 1. Vérifier que playerName et score existent
-    // 2. Faire un fetch PUT vers /api/players/{playerName}/score?score={score}
-    // 3. Utiliser encodeURIComponent(playerName) pour gérer les noms avec espaces
-    // 4. Gérer les erreurs avec .catch()
-    // Indice: Utiliser useEffect avec [playerName, score] comme dépendances
-  }, []);
+    // Sauvegarde du score dans le backend au chargement de la page
+    if (!playerName || score == null || scoreSavedRef.current) {
+      return;
+    }
+    scoreSavedRef.current = true;
+
+    fetch("api/players/" + encodeURIComponent(playerName) + "/score?score=" + score, {
+      method: "PUT",
+    }).then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to save score");
+      }
+    }).catch((error) => {
+      console.error("Failed to save score:", error);
+      alert("Impossible de sauvegarder le score");
+    });
+  }, [playerName, score]);
+
+  const navigate = useNavigate();
 
   return (
     <div className="results container p-2 fw-bold border">
@@ -49,6 +64,10 @@ function ResultsComponent(props) {
             </div>
           )}
         </div>
+      </div>
+      <div className="mt-2">
+        <button className="btn btn-primary me-2" onClick={() => navigate('/leaderboard')}>Voir le leaderboard</button>
+        <button className="btn btn-secondary" onClick={() => navigate('/history')}>Voir l'historique</button>
       </div>
     </div>
   );

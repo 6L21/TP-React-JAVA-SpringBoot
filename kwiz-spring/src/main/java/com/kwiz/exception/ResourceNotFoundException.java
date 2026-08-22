@@ -1,8 +1,6 @@
 package com.kwiz.exception;
 
-/**
- * TODO 3.1: Exception custom pour les ressources non trouvées
- */
+/** Exception custom pour les ressources non trouvées */
 public class ResourceNotFoundException extends RuntimeException {
     
     public ResourceNotFoundException(String message) {

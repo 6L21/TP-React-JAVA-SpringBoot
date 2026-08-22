@@ -1,5 +1,8 @@
 package com.kwiz.model;
 
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -11,6 +14,8 @@ import lombok.NoArgsConstructor;
  */
 @Entity
 @Table(name = "players")
+@DynamicInsert
+@DynamicUpdate  
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,10 +26,11 @@ public class Player {
     private Long id;
 
     @NotBlank(message = "Player name is required")
-    @Column(nullable = false)
+    @Column(nullable = false,unique = true)
     private String name;
 
-    // TODO: FEAT-SCORE-3 - Ajouter un champ 'score' pour stocker le score du joueur
-    // Consigne: Utiliser @Column(nullable = false, columnDefinition = "INT DEFAULT 0")
-    // Exemple: private Integer score = 0;
+    // score du joueur (colonne ajoutée en migration FEAT-SCORE)
+
+    @Column(nullable = false, columnDefinition = "INT DEFAULT 0")
+    private Integer score = 0;
 }

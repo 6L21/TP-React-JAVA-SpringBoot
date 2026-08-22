@@ -12,10 +12,7 @@ import java.util.List;
 /**
  * Initialise la base de données avec des questions de démo si elle est vide.
  * 
- * TODO: FEAT-SCORE-2 - Avant de démarrer l'application, exécuter cette commande SQL dans MariaDB:
- * ALTER TABLE players ADD COLUMN score INT DEFAULT 0;
- * 
- * Cette commande ajoute la colonne 'score' nécessaire pour stocker le score des joueurs.
+ * Initialise la base de données et prépare la colonne 'score' pour les joueurs si nécessaire.
  */
 @Slf4j
 @Component
@@ -35,13 +32,13 @@ public class DataInitializer implements CommandLineRunner {
 
     List<Question> questions = List.of(
         new Question(null, "Quelle est la capitale de la France ?",
-            List.of("Paris", "Londres", "Berlin", "Madrid"), "Paris", 1),
+            List.of("Paris", "Londres", "Berlin", "Madrid"), "Paris", "Géographie", 1),
         new Question(null, "Quelle est la plus grande planète du système solaire ?",
-            List.of("Terre", "Mars", "Jupiter", "Saturne"), "Jupiter", 2),
+            List.of("Terre", "Mars", "Jupiter", "Saturne"), "Jupiter", "Sciences", 2),
         new Question(null, "Qui a écrit 'Les Misérables' ?",
-            List.of("Victor Hugo", "Émile Zola", "Albert Camus", "Gustave Flaubert"), "Victor Hugo", 3),
+            List.of("Victor Hugo", "Émile Zola", "Albert Camus", "Gustave Flaubert"), "Victor Hugo", "Littérature", 3),
         new Question(null, "Quelle est la couleur du cheval blanc d'Henri IV ?",
-            List.of("Blanc", "Noir", "Gris", "Marron"), "Blanc", 4));
+            List.of("Blanc", "Noir", "Gris", "Marron"), "Blanc", "Histoire", 4));
     questionRepository.saveAll(questions);
     log.info("Inserted {} questions.", questions.size());
   }

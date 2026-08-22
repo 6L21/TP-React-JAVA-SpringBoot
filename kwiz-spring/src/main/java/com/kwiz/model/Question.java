@@ -36,6 +36,10 @@ public class Question {
     @Column(nullable = false)
     private String correctAnswer;
 
+    @NotBlank(message = "Category is required")
+    @Column(nullable = false)
+    private String category;
+
     @Column(nullable = false, columnDefinition = "INT DEFAULT 0")
     private Integer orderIndex;
 }

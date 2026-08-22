@@ -1,4 +1,4 @@
-# 🎯 TOUS LES TODOs - Vue d'ensemble
+# 🎯 TOUS LES ITEMS - Vue d'ensemble
 
 Copie-colle ce fichier dans ton IDE pour avoir une checklist visuelle!
 
@@ -6,7 +6,7 @@ Copie-colle ce fichier dans ton IDE pour avoir une checklist visuelle!
 
 ## ✅ PHASE 1: CRUD & Entités (3-4h)
 
-### TODO 1.1 - Setup Spring Boot [⏱️ 30 min]
+### 1.1 - Setup Spring Boot [⏱️ 30 min]
 **Fichier:** `application.yml`
 **Fait:** Installer MariaDB, créer la DB `kwiz_db`
 **Test:** `curl http://localhost:8080/api/questions`
@@ -23,7 +23,7 @@ datasource:
 
 ---
 
-### TODO 1.2 - Question Entity & CRUD [⏱️ 1h]
+### 1.2 - Question Entity & CRUD [⏱️ 1h]
 **Fichiers:** `Question.java`, `QuestionRepository.java`, `QuizService.java`, `QuizController.java`
 
 **Faire:**
@@ -90,7 +90,7 @@ curl -X POST http://localhost:8080/api/questions \
 
 ---
 
-### TODO 1.3 - Player Entity & Service [⏱️ 1h]
+### 1.3 - Player Entity & Service [⏱️ 1h]
 **Fichiers:** `Player.java`, `PlayerRepository.java`, `PlayerService.java`
 
 **Faire:**
@@ -162,7 +162,7 @@ curl http://localhost:8080/api/game/players/count
 
 ---
 
-### TODO 1.4 - Answer Entity & Relationship [⏱️ 1h]
+### 1.4 - Answer Entity & Relationship [⏱️ 1h]
 **Fichiers:** `Answer.java`, `AnswerRepository.java`
 
 **Faire:**
@@ -192,7 +192,7 @@ public class Answer {
     @PrePersist
     protected void onCreate() {
         answeredAt = LocalDateTime.now();
-        // TODO: Calculer isCorrect en comparant playerAnswer avec question.correctAnswer
+        // Calculer isCorrect en comparant playerAnswer avec question.correctAnswer
     }
 }
 
@@ -223,7 +223,7 @@ SELECT * FROM answers;
 
 ## ✅ PHASE 2: WebSocket & Temps Réel (3-4h)
 
-### TODO 2.1 - WebSocket Configuration [⏱️ 30 min]
+### 2.1 - WebSocket Configuration [⏱️ 30 min]
 **Fichiers:** `WebSocketConfig.java`, `CorsConfig.java`
 
 **Faire:**
@@ -278,7 +278,7 @@ wscat -c ws://localhost:8080/ws
 
 ---
 
-### TODO 2.2 - Handle Answers [⏱️ 1h]
+### 2.2 - Handle Answers [⏱️ 1h]
 **Fichiers:** `GameSocketHandler.java`, `GameService.java`
 
 **Faire:**
@@ -317,7 +317,7 @@ public class GameService {
         Player player = playerService.getPlayerBySessionId(playerSessionId);
         Question question = quizService.getQuestionById(questionId);
         
-        // Valider la réponse (voir TODO 3.1)
+        // Valider la réponse (voir 3.1)
         if (!quizService.isValidAnswer(questionId, playerAnswer)) {
             throw new CheatingAttemptException("Invalid answer");
         }
@@ -364,7 +364,7 @@ content-length:100
 
 ---
 
-### TODO 2.3 - GameSession Entity [⏱️ 30 min]
+### 2.3 - GameSession Entity [⏱️ 30 min]
 **Fichier:** `GameSession.java`
 
 **Faire:**
@@ -404,7 +404,7 @@ public class GameSession {
 
 ---
 
-### TODO 2.4 - Handle Player Join [⏱️ 45 min]
+### 2.4 - Handle Player Join [⏱️ 45 min]
 **Fichier:** `GameSocketHandler.java`
 
 **Faire:**
@@ -414,7 +414,7 @@ public class GameSession {
 @SendTo("/topic/players-list")
 public Map handlePlayerJoin(Map<String, String> message) {
     String name = message.get("name");
-    // TODO: Récupérer sessionId du client
+    // Récupérer sessionId du client
     
     log.info("🎮 Player joining: {}", name);
     
@@ -462,7 +462,7 @@ content-length:20
 
 ---
 
-### TODO 2.5 - Handle Game Launch [⏱️ 1h]
+### 2.5 - Handle Game Launch [⏱️ 1h]
 **Fichiers:** `GameSocketHandler.java`, `GameService.java`
 
 **Faire:**
@@ -473,7 +473,7 @@ content-length:20
 public Map handleGameLaunch(Map<String, String> message) {
     log.info("🚀 Game launched!");
     
-    // TODO: Vérifier droits (admin)
+    // Vérifier droits (admin)
     
     // Mettre à jour la session de jeu
     // gameSession.setStatus(GameStatus.IN_PROGRESS);
@@ -488,7 +488,7 @@ public boolean hasAllPlayersAnswered(Long questionId) {
     Long connectedPlayers = playerService.getConnectedPlayersCount();
     
     // Compter les réponses uniques pour cette question
-    // TODO: Implémenter
+    // Implémenter
     
     return false;
 }
@@ -520,7 +520,7 @@ content-length:2
 
 ## ✅ PHASE 3: Sécurité & Tests (2-3h)
 
-### TODO 3.1 - Valider les réponses [⏱️ 1h]
+### 3.1 - Valider les réponses [⏱️ 1h]
 **Fichiers:** `QuizService.java`, `GameService.java`, `GlobalExceptionHandler.java`
 
 **Faire:**
@@ -534,14 +534,14 @@ public boolean isValidAnswer(Long questionId, String answer) {
     // ObjectMapper mapper = new ObjectMapper();
     // List<String> options = mapper.readValue(question.getOptions(), List.class);
     
-    // TODO: Implémenter
+    // Implémenter
     // return options.contains(answer);
     
     return false;
 }
 
 // GameService.java
-// (Voir TODO 2.2 pour l'appel à isValidAnswer)
+// (Voir 2.2 pour l'appel à isValidAnswer)
 
 // GlobalExceptionHandler.java
 @RestControllerAdvice
@@ -573,7 +573,7 @@ curl -X POST http://localhost:8080/api/game/answer \
 
 ---
 
-### TODO 3.2 - GlobalExceptionHandler [⏱️ 30 min]
+### 3.2 - GlobalExceptionHandler [⏱️ 30 min]
 **Fichier:** `GlobalExceptionHandler.java`
 
 **Faire:** Compléter la classe
@@ -601,14 +601,14 @@ public class GlobalExceptionHandler {
 
 ---
 
-### TODO 3.3 - Detect Cheating [⏱️ 1h]
+### 3.3 - Detect Cheating [⏱️ 1h]
 **Fichier:** `GameService.java`
 
 **Faire:** Améliorer submitAnswer()
 ```java
 @Transactional
 public Answer submitAnswer(...) {
-    // ✅ Déjà fait dans TODO 2.2
+    // ✅ Déjà fait dans 2.2
     // 1. Vérifier question existe
     // 2. Vérifier réponse valide
     // 3. Vérifier pas double réponse
@@ -638,7 +638,7 @@ curl -X POST ... -d '{"answer":"Berlin"}'
 
 ---
 
-### TODO 3.4 - Logging [⏱️ 30 min]
+### 3.4 - Logging [⏱️ 30 min]
 **Fichier:** `GameService.java` et autres
 
 **Faire:** Ajouter des logs partout
@@ -654,7 +654,7 @@ log.error("❌ Error: {}", errorMsg);
 
 ---
 
-### TODO 3.5 - Tests Unitaires [⏱️ 1h]
+### 3.5 - Tests Unitaires [⏱️ 1h]
 **Fichier:** `QuizServiceTests.java`
 
 **Faire:** Tous les tests doivent passer
@@ -676,7 +676,7 @@ mvn test
 
 ## ✅ PHASE 4: Features Avancées (OPTIONNEL)
 
-### TODO 4.1 - Score Calculation [⏱️ 1h]
+### 4.1 - Score Calculation [⏱️ 1h]
 **Fichier:** `GameService.java`
 
 ```java
@@ -684,7 +684,7 @@ mvn test
 public Map<String, Object> getPlayerScore(Long playerId) {
     Long correctAnswers = answerRepository.countByPlayerIdAndIsCorrectTrue(playerId);
     
-    // TODO: Ajouter bonus temps
+    // Ajouter bonus temps
     // si responseTime < 5 sec: +2 points
     
     return Map.of("correctAnswers", correctAnswers);
@@ -697,7 +697,7 @@ public Map<String, Object> getPlayerScore(Long playerId) {
 
 ---
 
-### TODO 4.2 - Leaderboard [⏱️ 1h]
+### 4.2 - Leaderboard [⏱️ 1h]
 **Fichier:** `GameService.java`
 
 ```java
@@ -726,7 +726,7 @@ curl http://localhost:8080/api/game/leaderboard
 
 ---
 
-### TODO 4.3 - Pagination [⏱️ 45 min]
+### 4.3 - Pagination [⏱️ 45 min]
 **Fichiers:** `QuestionRepository.java`, `QuizController.java`
 
 ```java
@@ -755,7 +755,7 @@ curl "http://localhost:8080/api/questions?page=0&size=5"
 
 ---
 
-### TODO 4.4 - GameHistory [⏱️ 1h30]
+### 4.4 - GameHistory [⏱️ 1h30]
 **Fichiers:** `GameHistory.java`, `GameHistoryRepository.java`, `GameService.java`
 
 ```java
@@ -779,7 +779,7 @@ public class GameHistory {
 
 ---
 
-### TODO 4.5 - Rate Limiting [⏱️ 30 min]
+### 4.5 - Rate Limiting [⏱️ 30 min]
 **Fichier:** `GameService.java`
 
 ```java

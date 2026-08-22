@@ -57,7 +57,7 @@ Jour 1-2:
 
 Jour 3-4:
 ├─ Lire: Architecture dans QUICK_REFERENCE.md#10
-├─ Implémenter: TODOs 1.1 → 1.4 (Phase 1)
+├─ Implémenter: items 1.1 → 1.4 (Phase 1)
 ├─ Tests: curl + Postman (API_TESTING.md)
 └─ Vérifier: Données dans MariaDB
 
@@ -72,12 +72,12 @@ Jour 5:
 ```
 Jour 1-2:
 ├─ Lire: QUICK_REFERENCE.md#5 + #8 (WebSocket)
-├─ Implémenter: TODOs 2.1 → 2.3
+├─ Implémenter: items 2.1 → 2.3
 ├─ Tests: wscat -c ws://localhost:8080/ws
 └─ Debug: Voir les messages en temps réel
 
 Jour 3-4:
-├─ Implémenter: TODOs 2.4 → 2.5
+├─ Implémenter: items 2.4 → 2.5
 ├─ Tests: 2 clients WebSocket simultanés
 └─ Vérifier: Broadcast fonctionne
 
@@ -92,12 +92,12 @@ Jour 5:
 ```
 Jour 1-2:
 ├─ Lire: QUICK_REFERENCE.md#3 + #4 (Sécurité)
-├─ Implémenter: TODOs 3.1 → 3.2
+├─ Implémenter: items 3.1 → 3.2
 ├─ Tester: Essayer de tricher (doit échouer!)
 └─ Vérifier: 403 Forbidden retourné
 
 Jour 3-4:
-├─ Implémenter: TODOs 3.3 → 3.5
+├─ Implémenter: items 3.3 → 3.5
 ├─ Tests unitaires: mvn test (tous les tests PASS)
 └─ Coverage: > 80%
 
@@ -111,7 +111,7 @@ Jour 5:
 
 ```
 Optionnel (si temps):
-├─ TODOs 4.1 → 4.5 (Features avancées)
+├─ items 4.1 → 4.5 (Features avancées)
 ├─ Leaderboard
 ├─ Pagination
 └─ Rate limiting
@@ -135,7 +135,7 @@ kwiz-spring/
 │  ├─ QUICK_REFERENCE.md           ← 10 concepts clés
 │  ├─ TRAINING_CHECKLIST.md        ← Checklist interactive
 │  ├─ ENTRETIEN_GUIDE.md           ← Préparation entretien
-│  ├─ TODOS_COMPLETE.md            ← Tous les TODOs détaillés
+│  ├─ TODOS_COMPLETE.md            ← Tous les items détaillés
 │  ├─ API_TESTING.md               ← Comment tester les endpoints
 │  ├─ FRONTEND_ADAPTATION.md       ← Connecter React
 │  └─ INDEX.md                     ← Ce fichier!
@@ -144,25 +144,25 @@ kwiz-spring/
 │  └─ src/main/java/com/kwiz/
 │     ├─ KwizApplication.java
 │     ├─ config/
-│     │  ├─ WebSocketConfig.java   ← TODO 2.1
-│     │  └─ CorsConfig.java        ← TODO 2.1
+│     │  ├─ WebSocketConfig.java   ← 2.1
+│     │  └─ CorsConfig.java        ← 2.1
 │     ├─ model/
-│     │  ├─ Question.java          ← TODO 1.2
-│     │  ├─ Player.java            ← TODO 1.3
-│     │  ├─ Answer.java            ← TODO 1.4
-│     │  └─ GameSession.java       ← TODO 2.3
+│     │  ├─ Question.java          ← 1.2
+│     │  ├─ Player.java            ← 1.3
+│     │  ├─ Answer.java            ← 1.4
+│     │  └─ GameSession.java       ← 2.3
 │     ├─ repository/
-│     │  ├─ QuestionRepository.java ← TODO 1.2
-│     │  ├─ PlayerRepository.java   ← TODO 1.3
-│     │  └─ AnswerRepository.java   ← TODO 1.4
+│     │  ├─ QuestionRepository.java ← 1.2
+│     │  ├─ PlayerRepository.java   ← 1.3
+│     │  └─ AnswerRepository.java   ← 1.4
 │     ├─ service/
-│     │  ├─ QuizService.java       ← TODO 1.2
-│     │  ├─ PlayerService.java     ← TODO 1.3
-│     │  └─ GameService.java       ← TODO 2.2
+│     │  ├─ QuizService.java       ← 1.2
+│     │  ├─ PlayerService.java     ← 1.3
+│     │  └─ GameService.java       ← 2.2
 │     ├─ controller/
-│     │  ├─ QuizController.java    ← TODO 1.2
-│     │  ├─ GameController.java    ← TODO 3.3
-│     │  └─ GameSocketHandler.java ← TODO 2.2
+│     │  ├─ QuizController.java    ← 1.2
+│     │  ├─ GameController.java    ← 3.3
+│     │  └─ GameSocketHandler.java ← 2.2
 │     └─ exception/
 │        ├─ GlobalExceptionHandler.java
 │        ├─ ResourceNotFoundException.java
@@ -192,9 +192,9 @@ LECTURE RECOMMANDÉE:
 
 QUAND TU CODES:
 - Ouvre le fichier Java correspondant
-- Cherche le TODO
+- Cherche la tâche
 - Lis le commentaire "Qu'on apprend"
-- Implémente le TODO
+- Implémente la tâche
 - Teste avec API_TESTING.md
 
 AVANT L'ENTRETIEN:
@@ -276,16 +276,16 @@ A:
 1. Relis ce fichier (INDEX)
 2. Lis README.md
 3. Fais le "Premier test en 5 minutes"
-4. Commence TODO 1.1
+4. Commence 1.1
 
-**Q: J'ai du temps pour combien de TODOs?**
+**Q: J'ai du temps pour combien d'items?**
 A: 
-- 10h? → Priorité TODOs 1.1-1.4, 2.1-2.2, 3.1, 3.5
-- 15h? → Tous les TODOs Phase 1-3
+- 10h? → Priorité items 1.1-1.4, 2.1-2.2, 3.1, 3.5
+- 15h? → Tous les items Phase 1-3
 - 20h+? → Ajouter Phase 4
 
 **Q: Je dois faire les tests?**
-A: Oui! TODO 3.5 est critique. `mvn test` doit passer.
+A: Oui! 3.5 est critique. `mvn test` doit passer.
 
 **Q: Je dois adapter React?**
 A: Non obligatoire. Mais recommandé pour comprendre l'intégration.
@@ -338,8 +338,8 @@ Communauté:
 
 ```
 ✅ À faire:
-   - Implémenter TOUS les TODOs
-   - Tester chaque TODO
+   - Implémenter tous les items
+   - Tester chaque item
    - Écrire des tests unitaires
    - Préparer tes explications
    - Faire une démo live

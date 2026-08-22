@@ -46,7 +46,8 @@ function QuestionsComponent(props) {
         score++;
       }
     }
-    onFinish(score);
+    // TODO: transmettre les réponses sélectionnées associées aux questions au parent pour persistance
+    if (onFinish) onFinish(score);
   };
 
   return (

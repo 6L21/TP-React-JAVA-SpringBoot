@@ -14,4 +14,9 @@ import java.util.List;
 public interface AnswerRepository extends JpaRepository<Answer, Long> {
 
     List<Answer> findByQuestion(Question question);
+
+    // TODO: Retourner les réponses d'un joueur, triées par date (du plus récent au plus ancien), groupables par session.
+    default java.util.List<Answer> findByPlayerNameOrderByAnsweredAtDesc(@org.springframework.data.repository.query.Param("name") String name) {
+        return java.util.Collections.emptyList();
+    }
 }

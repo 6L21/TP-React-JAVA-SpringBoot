@@ -1,13 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function HomeComponent(props) {
   const { onStart } = props;
   const [nameInput, setNameInput] = useState("");
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
+
+  useEffect(() => {
+    // TODO (Level 2): Récupérer la liste des catégories depuis
+    // `GET /api/questions/categories` via `fetch` dans ce `useEffect` et
+    // appeler `setCategories(...)` avec le tableau retourné. Utiliser
+    // l'API Fetch et gérer les erreurs réseau.
+  }, []);
 
   const handleStart = () => {
     const name = nameInput.trim() || "Player";
     sessionStorage.setItem("playerName", name);
-    if (onStart) onStart(name);
+    // TODO (Level 2): Transmettre le `selectedCategory` au moment du démarrage
+    // en appelant la callback `onStart(name, selectedCategory)` fournie par l'app.
+    if (onStart) onStart(name, selectedCategory);
   };
 
   return (
@@ -25,6 +36,15 @@ function HomeComponent(props) {
         <button onClick={handleStart} className="col-md-4 m-2">
           Démarrer
         </button>
+        <div className="m-2">
+          <label>Catégorie:&nbsp;</label>
+          <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+            <option value="">Toutes</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="clients col-md-6 float-end p-2 fw-bold border">

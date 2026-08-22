@@ -1,7 +1,7 @@
 # 📋 TRAINING CHECKLIST - KWIZ Spring Boot + React
 
 ## 🎯 Objectif
-Implémenter toutes les TODOs pour maîtriser Spring Boot, JPA, REST API et React.  
+Implémenter toutes les tâches listées pour maîtriser Spring Boot, JPA, REST API et React.  
 Temps estimé: **4h** (en suivant l'ordre ci-dessous)
 
 ## ✅ Déjà fourni (pas à toucher)
@@ -19,13 +19,13 @@ Temps estimé: **4h** (en suivant l'ordre ci-dessous)
 
 > **Prérequis:** lancer MariaDB avant de démarrer le serveur.
 
-- [X] **TODO 1.1** — `JsonListConverter.java` (20 min)
+- [X] **1.1** — `JsonListConverter.java` (20 min)
   - Fichier : `src/main/java/com/kwiz/model/JsonListConverter.java`
   - [X] `convertToDatabaseColumn(List<String> list)` → sérialiser en JSON avec `MAPPER.writeValueAsString(list)` ; retourner `"[]"` si null
   - [X] `convertToEntityAttribute(String json)` → désérialiser avec `MAPPER.readValue(json, new TypeReference<List<String>>() {})`
   - Test : `./mvnw.cmd spring-boot:run` doit démarrer sans exception
 
-- [X] **TODO 1.2** — `DataInitializer.java` (20 min)
+- [X] **1.2** — `DataInitializer.java` (20 min)
   - Fichier : `src/main/java/com/kwiz/config/DataInitializer.java`
   - [X] Créer une liste de 5 questions avec `new Question(null, "...", List.of(...), "réponse", ordre)`
   - [X] Appeler `questionRepository.saveAll(questions)`
@@ -35,26 +35,26 @@ Temps estimé: **4h** (en suivant l'ordre ci-dessous)
 
 ## PHASE 2: Service — Logique métier (50 min)
 
-> **Prérequis:** TODO 1.1 et 1.2 doivent être faits (sinon les questions ne se lisent pas).
+> **Prérequis:** 1.1 et 1.2 doivent être faits (sinon les questions ne se lisent pas).
 
-- [X] **TODO 2.1** — `QuizService.getAllQuestions()` (10 min)
+- [X] **2.1** — `QuizService.getAllQuestions()` (10 min)
   - Fichier : `src/main/java/com/kwiz/service/QuizService.java`
   - [X] Utiliser `questionRepository.findAllByOrderByOrderIndexAsc()`
   - [X] Retourner la liste
 
-- [X] **TODO 2.2** — `QuizService.getQuestionById(Long id)` (10 min)
+- [X] **2.2** — `QuizService.getQuestionById(Long id)` (10 min)
   - [X] Utiliser `questionRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(...))`
 
-- [X] **TODO 2.3** — `QuizService.isValidAnswer(Long questionId, String answer)` (15 min)
+- [X] **2.3** — `QuizService.isValidAnswer(Long questionId, String answer)` (15 min)
   - [X] Récupérer la question (via `getQuestionById`)
   - [X] Vérifier que `answer` est dans `question.getOptions()` (utiliser `.contains()`)
   - [X] Retourner `true` / `false`
 
-- [X] **TODO 2.4** — `QuizService.isCorrectAnswer(Long questionId, String answer)` (10 min)
+- [X] **2.4** — `QuizService.isCorrectAnswer(Long questionId, String answer)` (10 min)
   - [X] Récupérer la question
   - [X] Comparer `question.getCorrectAnswer().equals(answer)`
 
-- [X] **TODO 2.5** — `QuizService.createQuestion(Question question)` (5 min)
+- [X] **2.5** — `QuizService.createQuestion(Question question)` (5 min)
   - [X] Utiliser `questionRepository.save(question)` et retourner le résultat
   - ✅ Validation : `./mvnw.cmd test` → les 4 tests de `QuizServiceTests.java` doivent PASS
 
@@ -62,21 +62,21 @@ Temps estimé: **4h** (en suivant l'ordre ci-dessous)
 
 ## PHASE 3: Controller — REST API (40 min)
 
-> **Prérequis:** tous les TODOs 2.x doivent être faits.
+> **Prérequis:** tous les items 2.x doivent être faits.
 
-- [X] **TODO 3.1** — `QuizController.getAllQuestions()` — `GET /api/questions` (10 min)
+- [X] **3.1** — `QuizController.getAllQuestions()` — `GET /api/questions` (10 min)
   - Fichier : `src/main/java/com/kwiz/controller/QuizController.java`
   - [X] Retourner `ResponseEntity.ok(quizService.getAllQuestions())`
   - Test : `curl http://localhost:8080/api/questions`
 
-- [X] **TODO 3.2** — `QuizController.getQuestionById()` — `GET /api/questions/{id}` (10 min)
+- [X] **3.2** — `QuizController.getQuestionById()` — `GET /api/questions/{id}` (10 min)
   - [X] Retourner `ResponseEntity.ok(quizService.getQuestionById(id))`
   - Test : `curl http://localhost:8080/api/questions/1`
 
-- [X] **TODO 3.3** — `QuizController.createQuestion()` — `POST /api/questions` (10 min)
+- [X] **3.3** — `QuizController.createQuestion()` — `POST /api/questions` (10 min)
   - [X] Retourner `ResponseEntity.status(HttpStatus.CREATED).body(quizService.createQuestion(question))`
 
-- [X] **TODO 3.4** — `QuizController.validateAnswer()` — `GET /api/questions/{id}/validate/{answer}` (15 min)
+- [X] **3.4** — `QuizController.validateAnswer()` — `GET /api/questions/{id}/validate/{answer}` (15 min)
   - [X] Appeler `quizService.isValidAnswer()` → si faux, renvoyer 400
   - [X] Appeler `quizService.isCorrectAnswer()` → retourner `ResponseEntity.ok(Map.of("correct", isCorrect))`
   - Test : `curl http://localhost:8080/api/questions/1/validate/Paris`
@@ -85,10 +85,10 @@ Temps estimé: **4h** (en suivant l'ordre ci-dessous)
 
 ## PHASE 4: Frontend React (1h)
 
-> **Prérequis:** tous les TODOs 3.x doivent être faits.  
+> **Prérequis:** tous les items 3.x doivent être faits.  
 > Lancer le frontend dev : `cd kwiz-react-src/client && npm start` (port 3000)
 
-- [X] **TODO 4.1** — `App.js` → `startGame(name)` (20 min)
+- [X] **4.1** — `App.js` → `startGame(name)` (20 min)
   - Fichier : `kwiz-react-src/client/src/App.js`
   - [X] `setPlayerName(name)`
   - [X] `const res = await fetch("/api/questions")`
@@ -98,11 +98,11 @@ Temps estimé: **4h** (en suivant l'ordre ci-dessous)
   - [X] `navigate("/questions")`
   - Test : cliquer "Démarrer" depuis http://localhost:3000 → doit afficher la première question
 
-- [X] **TODO 4.2** — `questions.js` → `handleSelect(q, opt)` (5 min)
+- [X] **4.2** — `questions.js` → `handleSelect(q, opt)` (5 min)
   - Fichier : `kwiz-react-src/client/src/components/questions.js`
   - [X] `setSelectedAnswers((prev) => ({ ...prev, [q.i]: opt }))`
 
-- [X] **TODO 4.3** — `questions.js` → `handleSubmit()` (20 min)
+- [X] **4.3** — `questions.js` → `handleSubmit()` (20 min)
   - [X] Parcourir toutes les questions avec `.reduce()`
   - [X] Comparer `selectedAnswers[q.i]` avec `q.correctAnswer`
   - [X] Appeler `onFinish(score)` avec le score final
@@ -127,14 +127,14 @@ npm run build
 > **Prérequis :** phases 1 à 5 terminées.  
 > La dépendance `spring-boot-starter-security` est déjà ajoutée dans `pom.xml`.
 
-- [X] **TODO 6.1** — `QuizController.java` : activer la validation des entrées (10 min)
+- [X] **6.1** — `QuizController.java` : activer la validation des entrées (10 min)
   - Fichier : `src/main/java/com/kwiz/controller/QuizController.java`
   - [X] Importer `jakarta.validation.Valid`
   - [X] Ajouter `@Valid` devant `@RequestBody Question question` dans `createQuestion()`
   - Test : `curl -X POST http://localhost:8080/api/questions -H "Content-Type: application/json" -d '{}'`  
     → doit retourner **400** avec les champs manquants listés (géré par `GlobalExceptionHandler`)
 
-- [X] **TODO 6.2** — `QuestionRepository.java` : requête JPQL paramétrée (10 min)
+- [X] **6.2** — `QuestionRepository.java` : requête JPQL paramétrée (10 min)
   - Fichier : `src/main/java/com/kwiz/repository/QuestionRepository.java`
   - [X] Importer `org.springframework.data.repository.query.Param`
   - [X] Écrire la méthode `searchByKeyword` avec `@Query` et `:keyword`
@@ -145,7 +145,7 @@ npm run build
   - Pourquoi : un paramètre `:keyword` bindé par Hibernate est automatiquement échappé  
     → impossible d'injecter du SQL contrairement à une concaténation de String
 
-- [X] **TODO 6.3** — `SecurityConfig.java` : configurer la chaîne de filtres HTTP (15 min)
+- [X] **6.3** — `SecurityConfig.java` : configurer la chaîne de filtres HTTP (15 min)
   - Fichier : `src/main/java/com/kwiz/config/SecurityConfig.java` (squelette déjà créé)
   - [X] Implémenter `filterChain(HttpSecurity http)` :
     - Désactiver CSRF : `.csrf(csrf -> csrf.disable())`
@@ -165,7 +165,7 @@ npm run build
     - Retourner `http.build()`
   - Test : `curl http://localhost:8080/api/questions` → **200** (GET public)
 
-- [X] **TODO 6.4** — `SecurityConfig.java` : créer l'utilisateur admin en mémoire (5 min)
+- [X] **6.4** — `SecurityConfig.java` : créer l'utilisateur admin en mémoire (5 min)
   - [X] Implémenter `userDetailsService()` :
     ```java
     UserDetails admin = User.builder()
@@ -178,7 +178,7 @@ npm run build
   - Test 1 : `curl -X POST http://localhost:8080/api/questions -d '{...}'` → **401** (sans auth)
   - Test 2 : `curl -u admin:admin123 -X POST http://localhost:8080/api/questions -H "Content-Type: application/json" -d '{"question":"Test?","options":["A","B"],"correctAnswer":"A","orderIndex":99}'` → **201**
 
-- [X] **TODO 6.5** — `QuizController.java` : ajouter des logs dans `validateAnswer()` (5 min)
+- [X] **6.5** — `QuizController.java` : ajouter des logs dans `validateAnswer()` (5 min)
   - Fichier : `src/main/java/com/kwiz/controller/QuizController.java`
   - [X] Avant l'appel au service : `log.info("Validate answer for question {} : answer='{}'", id, answer)`
   - [X] Après l'appel : `log.info("Question {} → correct={}", id, isCorrect)`
@@ -190,37 +190,37 @@ npm run build
 
 ## PHASE 7: Tests unitaires & d'intégration (1h)
 
-> **Prérequis :** TODO 6.x terminés, `./mvnw.cmd test` doit déjà compiler.
+> **Prérequis :** 6.x terminés, `./mvnw.cmd test` doit déjà compiler.
 
-- [ ] **TODO 7.1** — `QuizServiceTests.java` : 3 tests supplémentaires (30 min)
+- [ ] **7.1** — `QuizServiceTests.java` : 3 tests supplémentaires (30 min)
   - Fichier : `src/test/java/com/kwiz/service/QuizServiceTests.java`
-  - [ ] **TODO 7.1a** — `testGetAllQuestions_ReturnsList()` (déjà déclaré, corps vide)
+  - [ ] **7.1a** — `testGetAllQuestions_ReturnsList()` (déjà déclaré, corps vide)
     - `when(questionRepository.findAllByOrderByOrderIndexAsc()).thenReturn(List.of(q1, q2))`
     - `assertEquals(2, result.size())`
     - `verify(questionRepository, times(1)).findAllByOrderByOrderIndexAsc()`
-  - [ ] **TODO 7.1b** — `testIsValidAnswer_AnswerInOptions()` (déjà déclaré, corps vide)
+  - [ ] **7.1b** — `testIsValidAnswer_AnswerInOptions()` (déjà déclaré, corps vide)
     - Mock une question avec `options = List.of("Paris", "Lyon")`
     - `assertTrue(quizService.isValidAnswer(id, "Paris"))`
     - `assertFalse(quizService.isValidAnswer(id, "Berlin"))`
-  - [ ] **TODO 7.1c** — `testIsValidAnswer_NullAnswer()` (déjà déclaré, corps vide)
+  - [ ] **7.1c** — `testIsValidAnswer_NullAnswer()` (déjà déclaré, corps vide)
     - `assertFalse(quizService.isValidAnswer(id, null))`
   - Test : `./mvnw.cmd test` → **7 tests PASS** dans `QuizServiceTests`
 
-- [ ] **TODO 7.2** — `QuizControllerTests.java` : 3 tests MockMvc (25 min)
+- [ ] **7.2** — `QuizControllerTests.java` : 3 tests MockMvc (25 min)
   - Fichier : `src/test/java/com/kwiz/controller/QuizControllerTests.java` (squelette déjà créé)
-  - [ ] **TODO 7.2a** — `testGetAllQuestions_Returns200()`
+  - [ ] **7.2a** — `testGetAllQuestions_Returns200()`
     - `when(quizService.getAllQuestions()).thenReturn(List.of(q))`
     - `.andExpect(status().isOk())`
     - `.andExpect(jsonPath("$[0].question").value("Capitale ?"))`
-  - [ ] **TODO 7.2b** — `testValidateAnswer_Correct()`
+  - [ ] **7.2b** — `testValidateAnswer_Correct()`
     - `when(quizService.isCorrectAnswer(1L, "Paris")).thenReturn(true)`
     - `.andExpect(jsonPath("$.correct").value(true))`
-  - [ ] **TODO 7.2c** — `testValidateAnswer_Incorrect()`
+  - [ ] **7.2c** — `testValidateAnswer_Incorrect()`
     - `when(quizService.isCorrectAnswer(1L, "Lyon")).thenReturn(false)`
     - `.andExpect(jsonPath("$.correct").value(false))`
   - Test : `./mvnw.cmd test` → **3 tests PASS** dans `QuizControllerTests`
 
-- [ ] **TODO 7.3** — CI local (5 min)
+- [ ] **7.3** — CI local (5 min)
   - [ ] Lancer `./mvnw.cmd clean test`
   - [ ] Vérifier : **10 tests PASS**, 0 erreur
 
@@ -458,12 +458,12 @@ net start | findstr MariaDB
 ```
 
 **Problème: 500 sur GET /api/questions**
-→ Vérifier que TODO 1.1 (`JsonListConverter`) est implémenté. Sinon Spring ne peut pas lire les options.
+→ Vérifier que 1.1 (`JsonListConverter`) est implémenté. Sinon Spring ne peut pas lire les options.
 
 **Problème: Aucune question retournée (liste vide)**
-→ Vérifier que TODO 1.2 (`DataInitializer`) est implémenté.
+→ Vérifier que 1.2 (`DataInitializer`) est implémenté.
 
-**Problème: Le frontend ne démarre pas après TODO 4.x**
+**Problème: Le frontend ne démarre pas après 4.x**
 → La page sur localhost:8080 utilise l'ancien build. Pour voir vos changements React, utiliser `npm start` (port 3000) pendant le développement.
 
 ---
@@ -499,11 +499,11 @@ net start | findstr MariaDB
 
 | Étape | Durée | Validation |
 |---|---|---|
-| TODO 1.1 — JsonListConverter | 20 min | serveur démarre sans erreur |
-| TODO 1.2 — DataInitializer | 20 min | `GET /api/questions` → 5 questions |
-| TODO 2.1 à 2.5 — QuizService | 50 min | `./mvnw.cmd test` → 4 tests PASS |
-| TODO 3.1 à 3.4 — QuizController | 40 min | `curl /api/questions/1/validate/Paris` → `{"correct":false}` |
-| TODO 4.1 à 4.3 — React | 60 min | jeu fonctionnel sur http://localhost:3000 |
+| 1.1 — JsonListConverter | 20 min | serveur démarre sans erreur |
+| 1.2 — DataInitializer | 20 min | `GET /api/questions` → 5 questions |
+| 2.1 à 2.5 — QuizService | 50 min | `./mvnw.cmd test` → 4 tests PASS |
+| 3.1 à 3.4 — QuizController | 40 min | `curl /api/questions/1/validate/Paris` → `{"correct":false}` |
+| 4.1 à 4.3 — React | 60 min | jeu fonctionnel sur http://localhost:3000 |
 | Phase 5 — rebuild | 5 min | jeu fonctionnel sur http://localhost:8080 |
 | **Total** | **~3h15** | **+ 45 min de marge** |
 

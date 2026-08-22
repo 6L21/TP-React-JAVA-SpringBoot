@@ -18,14 +18,7 @@ public class JsonListConverter implements AttributeConverter<List<String>, Strin
 
   @Override
   public String convertToDatabaseColumn(List<String> list) {
-    // TODO 1.1 — Sérialiser : convertir la List<String> Java en chaîne JSON pour la
-    // stocker en BDD
-    // Exemple attendu : ["Paris","Londres","Berlin"] → stocké comme
-    // '["Paris","Londres","Berlin"]'
-    //
-    // Indice : utiliser MAPPER.writeValueAsString(list)
-    // Si list == null, retourner "[]"
-    // Entourer d'un try/catch (Exception e) et retourner "[]" en cas d'erreur
+    // Sérialiser List<String> → chaîne JSON pour la colonne en base de données
     try {
       return MAPPER.writeValueAsString(list);
     } catch (Exception e) {
@@ -35,16 +28,7 @@ public class JsonListConverter implements AttributeConverter<List<String>, Strin
 
   @Override
   public List<String> convertToEntityAttribute(String json) {
-    // TODO 1.1 — Désérialiser : convertir la chaîne JSON de la BDD en List<String>
-    // Java
-    // Exemple attendu : '["Paris","Londres","Berlin"]' →
-    // List.of("Paris","Londres","Berlin")
-    //
-    // Indice : utiliser MAPPER.readValue(json, new TypeReference<List<String>>()
-    // {})
-    // Si json == null ou json.isBlank(), retourner new ArrayList<>()
-    // Entourer d'un try/catch (Exception e) et retourner new ArrayList<>() en cas
-    // d'erreur
+    // Désérialiser chaîne JSON → List<String>
     try {
       return MAPPER.readValue(json, new TypeReference<List<String>>() {});
     } catch (Exception e) {

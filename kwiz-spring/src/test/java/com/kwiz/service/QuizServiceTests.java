@@ -15,17 +15,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/**
- * TODO 3.5: Tests unitaires pour QuizService
- * 
- * Concepts:
- * - @Mock: Crée un mock du repository
- * - @InjectMocks: Injecte les mocks dans le service
- * - assertTrue/assertFalse/assertThrows: Assertions
- * - when(...).thenReturn(...): Configuration du mock
- * 
- * À exécuter: mvn test
- */
+/** Tests unitaires pour QuizService */
 @DisplayName("QuizService Tests")
 public class QuizServiceTests {
 
@@ -40,9 +30,7 @@ public class QuizServiceTests {
         MockitoAnnotations.openMocks(this);
     }
 
-    /**
-     * TODO 3.5: Test 1 - Récupérer une question existante
-     */
+    /** Test 1 - Récupérer une question existante */
     @Test
     @DisplayName("Should return question when ID is valid")
     void testGetQuestionById_ValidId() {
@@ -65,9 +53,7 @@ public class QuizServiceTests {
         verify(questionRepository, times(1)).findById(questionId);
     }
 
-    /**
-     * TODO 3.5: Test 2 - Exception quand question n'existe pas
-     */
+    /** Test 2 - Exception quand question n'existe pas */
     @Test
     @DisplayName("Should throw ResourceNotFoundException when question not found")
     void testGetQuestionById_InvalidId() {
@@ -82,9 +68,7 @@ public class QuizServiceTests {
         });
     }
 
-    /**
-     * TODO 3.5: Test 3 - Valider une bonne réponse
-     */
+    /** Test 3 - Valider une bonne réponse */
     @Test
     @DisplayName("Should validate correct answer")
     void testIsCorrectAnswer_ValidAnswer() {
@@ -106,9 +90,7 @@ public class QuizServiceTests {
         assertTrue(isCorrect);
     }
 
-    /**
-     * TODO 3.5: Test 4 - Valider une mauvaise réponse
-     */
+    /** Test 4 - Valider une mauvaise réponse */
     @Test
     @DisplayName("Should reject incorrect answer")
     void testIsCorrectAnswer_InvalidAnswer() {
@@ -131,20 +113,9 @@ public class QuizServiceTests {
         assertFalse(isCorrect);
     }
 
-    // -------------------------------------------------------------------------
-    // TODO 7.1 — Ajouter ici les tests pour getAllQuestions() et isValidAnswer()
-    // -------------------------------------------------------------------------
+    // Tests supplémentaires pour getAllQuestions() et isValidAnswer()
 
-    /**
-     * TODO 7.1a — Tester getAllQuestions()
-     *
-     * Pattern AAA :
-     * Arrange : when(questionRepository.findAllByOrderByOrderIndexAsc()).thenReturn(List.of(q1, q2))
-     * Act     : List<Question> result = quizService.getAllQuestions()
-     * Assert  : assertEquals(2, result.size())
-     *           assertEquals("Q1?", result.get(0).getQuestion())
-     *           verify(questionRepository, times(1)).findAllByOrderByOrderIndexAsc()
-     */
+    /** Tester getAllQuestions() */
     @Test
     @DisplayName("Should return all questions ordered by index")
     void testGetAllQuestions_ReturnsList() {
@@ -165,13 +136,7 @@ public class QuizServiceTests {
         verify(questionRepository, times(1)).findAllByOrderByOrderIndexAsc();
     }
 
-    /**
-     * TODO 7.1b — Tester isValidAnswer() : réponse dans les options → true
-     *
-     * Arrange : question avec options ["Paris", "Lyon"] ; mock findById
-     * Act     : isValidAnswer(id, "Paris") et isValidAnswer(id, "Lyon")
-     * Assert  : assertTrue pour les deux + assertFalse pour "Berlin"
-     */
+    /** Tester isValidAnswer() : réponse dans les options → true */
     @Test
     @DisplayName("Should return true when answer is in options")
     void testIsValidAnswer_AnswerInOptions() {
@@ -188,13 +153,7 @@ public class QuizServiceTests {
         assertFalse(quizService.isValidAnswer(questionId, "Berlin"));
     }
 
-    /**
-     * TODO 7.1c — Tester isValidAnswer() : réponse null → false
-     *
-     * Arrange : question avec options non-null ; mock findById
-     * Act     : isValidAnswer(id, null)
-     * Assert  : assertFalse
-     */
+    /** Tester isValidAnswer() : réponse null → false */
     @Test
     @DisplayName("Should return false when answer is null")
     void testIsValidAnswer_NullAnswer() {

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Collections;
 import java.util.Map;
 
 /**
@@ -24,8 +25,20 @@ public class QuizController {
   private final QuizService quizService;
 
   @GetMapping
-  public ResponseEntity<List<Question>> getAllQuestions() {
+  public ResponseEntity<List<Question>> getAllQuestions(@RequestParam(required = false) String category) {
+    // TODO (Level 2): Supporter le paramètre optionnel `category` via `@RequestParam`
+    // et appeler `quizService.getQuestionsByCategory(category)` pour retourner
+    // les questions filtrées. Pour garder une implémentation sûre et compilable,
+    // retourner pour l'instant toutes les questions.
     return ResponseEntity.ok(quizService.getAllQuestions());
+  }
+
+  @GetMapping("/categories")
+  public ResponseEntity<List<String>> getCategories() {
+    // TODO (Level 2): Exposer `GET /api/questions/categories` et retourner la
+    // liste distincte des catégories en appelant `quizService.getCategories()`.
+    // Pour l'instant retourner une liste vide comme valeur sûre.
+    return ResponseEntity.ok(Collections.emptyList());
   }
 
   @GetMapping("/{id}")

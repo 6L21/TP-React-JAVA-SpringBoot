@@ -6,21 +6,21 @@
 ```bash
 cd kwiz-spring
 cat README.md
-# Lire les TODOs commentés dans chaque fichier
+# Lire les items commentés dans chaque fichier
 ```
 
-### Étape 2: Implémenter les TODOs par phase
+### Étape 2: Implémenter les items par phase
 - **Phase 1** (1-2h): Entités + CRUD
 - **Phase 2** (2-3h): WebSocket + temps réel
 - **Phase 3** (2-3h): Sécurité + tests
 - **Phase 4** (3-4h): Features optionnelles
 
 ### Étape 3: Préparer tes explications
-Chaque TODO a un concept clé à expliquer en entretien.
+Chaque item a un concept clé à expliquer en entretien.
 
 ---
 
-## 📝 TODOs prioritaires pour un junior
+## 📝 Items prioritaires pour un junior
 
 ```
 🔴 ESSENTIELS (comprendre):
@@ -46,23 +46,23 @@ Chaque TODO a un concept clé à expliquer en entretien.
 
 ## 🎯 Réponses clés à préparer
 
-Pour chaque TODO, tu dois pouvoir expliquer:
+Pour chaque item, tu dois pouvoir expliquer:
 
-**TODO 1.2 - Entités JPA**
+**1.2 - Entités JPA**
 ```
 Q: "Pourquoi utiliser JPA plutôt que requêtes SQL?"
 A: Type safety + ORM automatique + relationships + lazy loading
    Exemples: @OneToMany automatise les JOINs
 ```
 
-**TODO 2.1 - WebSocket**
+**2.1 - WebSocket**
 ```
 Q: "Pourquoi STOMP au lieu de Socket.io?"
 A: Natif Spring + plus simple + fallback HTTP
    Socket.io c'est mieux si déjà en Node.js
 ```
 
-**TODO 3.1 - Validation**
+**3.1 - Validation**
 ```
 Q: "Pourquoi valider côté serveur si on a du front?"
 A: Le client c'est du territoire ennemi!
@@ -70,7 +70,7 @@ A: Le client c'est du territoire ennemi!
    Serveur = source de vérité
 ```
 
-**TODO 3.5 - Tests**
+**3.5 - Tests**
 ```
 Q: "Quand est-ce qu'on test?"
 A: Après implémenter une logique métier
@@ -92,7 +92,7 @@ A: Après implémenter une logique métier
 - Semaine 3 (4h): Phase 3 + préparer explications
 
 ### Option 3: 1 semaine crash (10h)
-- Focus sur les TODOs ESSENTIELS seulement
+- Focus sur les items ESSENTIELS seulement
 - Sauter Phase 4
 - Préparer les 3-4 explications clés
 

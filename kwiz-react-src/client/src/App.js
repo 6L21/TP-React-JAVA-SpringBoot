@@ -2,6 +2,8 @@ import "./App.css";
 import QuestionsComponent from "./components/questions";
 import HomeComponent from "./components/home";
 import ResultsComponent from "./components/results";
+import LeaderboardComponent from "./components/leaderboard";
+import HistoryComponent from "./components/history";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 
@@ -16,10 +18,16 @@ function App() {
   const [score, setScore] = useState(null);
   const navigate = useNavigate();
 
-  const startGame = async (name) => {
+  const startGame = async (name, category) => {
     setPlayerName(name);
     try {
-      const res = await fetch("/api/questions");
+      // TODO (Level 2): Construire l'URL `/api/questions` en ajoutant
+      // le paramètre de requête `?category=` lorsque `category` est fourni.
+      // Utiliser `encodeURIComponent(category)` pour encoder la valeur.
+      // Pour l'exercice, appeler simplement `/api/questions` (retourne toutes
+      // les questions) afin de garder le comportement sûr.
+      const url = "/api/questions";
+      const res = await fetch(url);
       const data = await res.json();
       const normalized = data.map((q) => ({ ...q, options: tryParseOptions(q.options) }));
       setQuestions(normalized);
@@ -30,18 +38,28 @@ function App() {
     }
   };
 
-  const finishGame = (calculatedScore) => {
+  const finishGame = async (calculatedScore, selectedAnswers) => {
     setScore(calculatedScore);
+    // TODO: Construire et envoyer au backend le batch des réponses de la session en fin de partie.
+
     navigate("/results");
   };
 
-  // TODO: FEAT-SCORE-7 - Ajouter une fonction pour sauvegarder le score dans le backend
-  // Consigne:
-  // 1. Créer une fonction async saveScore(name, score)
-  // 2. Utiliser fetch avec la méthode PUT vers /api/players/{name}/score?score={score}
-  // 3. Gérer les erreurs avec try/catch
-  // 4. Appeler cette fonction dans finishGame après avoir mis à jour le score
-  // Indice: Utiliser encodeURIComponent(name) pour gérer les noms avec espaces
+  // Fonction utilitaire: sauvegarder le score dans le backend
+
+const saveScore = async (name, score) => {
+  try {
+    const response = await fetch('/api/players/' + encodeURIComponent(name) + '/score?score=' + score, {
+      method: 'PUT',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to save score');
+    }
+  } catch (e) {
+    console.error("Failed to save score:", e);
+    alert("Impossible de sauvegarder le score");
+  }
+};
 
   return (
     <div className="App h-100">
@@ -68,6 +86,20 @@ function App() {
           path="/results"
           element={<ResultsComponent playerName={playerName} score={score} />}
         />
+        <Route
+          path="/leaderboard"
+          element={
+            <div className="container p-2">
+              {/* TODO (Level 1): Enregistrer la route `/leaderboard` pour rendre le
+                  composant `LeaderboardComponent`.
+                  Exemple d'implémentation :
+                    <Route path="/leaderboard" element={<LeaderboardComponent />} />
+                  Remplacez ce placeholder par le rendu réel du composant pour
+                  activer la route. */}
+            </div>
+          }
+        />
+        <Route path="/history" element={<HistoryComponent />} />
       </Routes>
 
       <div className="container-fluid">

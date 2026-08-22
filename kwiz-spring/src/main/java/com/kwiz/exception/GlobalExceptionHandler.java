@@ -12,7 +12,8 @@ import java.util.Map;
 
 /**
  * Global Exception Handler pour le monojoueur.
- * Centralise le handling des exceptions et retourne des erreurs JSON structurées.
+ * Centralise le handling des exceptions et retourne des erreurs JSON
+ * structurées.
  * Utilise les codes HTTP appropriés (400, 404, 500, etc.).
  */
 @RestControllerAdvice
@@ -21,7 +22,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
             MethodArgumentNotValidException ex) {
-        
+
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getAllErrors().forEach((error) -> {
             String fieldName = ((FieldError) error).getField();
@@ -39,7 +40,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleResourceNotFoundException(
             ResourceNotFoundException ex) {
-        
+
         Map<String, String> error = new HashMap<>();
         error.put("status", "error");
         error.put("message", ex.getMessage());
@@ -52,9 +53,17 @@ public class GlobalExceptionHandler {
         Map<String, String> error = new HashMap<>();
         error.put("status", "internal_error");
         error.put("message", "An unexpected error occurred");
-        
+
         ex.printStackTrace();
-        
+
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalArgumentException(IllegalArgumentException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("status", "bad_request");
+        error.put("message", ex.getMessage());
+        return ResponseEntity.badRequest().body(error); 
     }
 }

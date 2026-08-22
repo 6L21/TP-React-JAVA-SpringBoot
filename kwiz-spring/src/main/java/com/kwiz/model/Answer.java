@@ -26,6 +26,13 @@ public class Answer {
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "player_id", nullable = false)
+    private Player player;
+
+    @Column(name = "session_id", nullable = false)
+    private String sessionId;
+
     @NotBlank(message = "Answer is required")
     @Column(nullable = false)
     private String playerAnswer;
