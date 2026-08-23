@@ -2,10 +2,11 @@ package com.kwiz.repository;
 
 import com.kwiz.model.Player;
 
-import java.lang.reflect.Array;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -44,8 +45,7 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
     //   List<Player> findTopOrdered(Pageable pageable);
     // PLACEHOLDER: on fournit une implémentation par défaut qui retourne une liste vide
     // pour que le projet reste compilable pendant l'exercice pédagogique.
-    default java.util.List<com.kwiz.model.Player> findAllByOrderByScoreDesc(org.springframework.data.domain.Pageable pageable) {
-        return java.util.Collections.emptyList();
-    }
+    @Query("SELECT p FROM Player p ORDER BY p.score DESC")
+    List<Player> findTopOrdered(Pageable pageable);
 
 }

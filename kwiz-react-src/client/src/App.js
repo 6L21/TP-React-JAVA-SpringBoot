@@ -88,16 +88,7 @@ const saveScore = async (name, score) => {
         />
         <Route
           path="/leaderboard"
-          element={
-            <div className="container p-2">
-              {/* TODO (Level 1): Enregistrer la route `/leaderboard` pour rendre le
-                  composant `LeaderboardComponent`.
-                  Exemple d'implémentation :
-                    <Route path="/leaderboard" element={<LeaderboardComponent />} />
-                  Remplacez ce placeholder par le rendu réel du composant pour
-                  activer la route. */}
-            </div>
-          }
+          element={<LeaderboardComponent />}
         />
         <Route path="/history" element={<HistoryComponent />} />
       </Routes>
