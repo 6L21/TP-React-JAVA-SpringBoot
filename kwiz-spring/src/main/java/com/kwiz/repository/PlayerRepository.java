@@ -33,19 +33,10 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
     int updateScoreByName(@Param("name") String name, @Param("score") int score);
 
     // Récupérer les joueurs triés par score décroissant avec pagination (top N)
-    // NOTE: Cette méthode faisait partie de la fonctionnalité "Leaderboard global".
-    // TODO (Level 1): Implémenter la requête Spring Data / JPQL qui retourne les joueurs
-    // triés par `score` décroissant et supporte la pagination via un `Pageable`.
-    // Exemple (pseudo-code) :
-    //   // signature de repository Spring Data
-    //   List<Player> findAllByOrderByScoreDesc(Pageable pageable);
-    // Spring Data génère automatiquement l'implémentation à partir du nom de la méthode.
-    // Si vous préférez une requête explicite, utilisez :
-    //   @Query("SELECT p FROM Player p ORDER BY p.score DESC")
-    //   List<Player> findTopOrdered(Pageable pageable);
-    // PLACEHOLDER: on fournit une implémentation par défaut qui retourne une liste vide
-    // pour que le projet reste compilable pendant l'exercice pédagogique.
     @Query("SELECT p FROM Player p ORDER BY p.score DESC")
     List<Player> findTopOrdered(Pageable pageable);
+
+    // Retourne tous les joueurs triés par score décroissant (sans pagination)
+    List<Player> findAllByOrderByScoreDesc();
 
 }

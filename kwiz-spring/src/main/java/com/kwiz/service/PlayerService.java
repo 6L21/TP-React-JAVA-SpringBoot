@@ -78,4 +78,10 @@ public class PlayerService {
                 .map(p -> new LeaderboardEntry(p.getName(), p.getScore() == null ? 0 : p.getScore()))
                 .collect(Collectors.toList());
     }
+
+    @Transactional(readOnly = true)
+    public Player findByName(String name) {
+        return playerRepository.findByName(name)
+                .orElseThrow(() -> new java.util.NoSuchElementException("Player not found: " + name));
+    }
 }

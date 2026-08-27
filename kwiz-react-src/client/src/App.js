@@ -26,7 +26,10 @@ function App() {
       // Utiliser `encodeURIComponent(category)` pour encoder la valeur.
       // Pour l'exercice, appeler simplement `/api/questions` (retourne toutes
       // les questions) afin de garder le comportement sûr.
-      const url = "/api/questions";
+      let url = "/api/questions";
+      if (category) {
+        url = url + "?category=" + encodeURIComponent(category);
+      }
       const res = await fetch(url);
       const data = await res.json();
       const normalized = data.map((q) => ({ ...q, options: tryParseOptions(q.options) }));
@@ -40,6 +43,14 @@ function App() {
 
   const finishGame = async (calculatedScore, selectedAnswers) => {
     setScore(calculatedScore);
+    // Enregistrer le score côté serveur avant d'afficher les résultats
+    try {
+      await saveScore(playerName, calculatedScore);
+    } catch (e) {
+      console.error("Failed to save score on finish:", e);
+      // on continue même en cas d'erreur réseau
+    }
+
     // TODO: Construire et envoyer au backend le batch des réponses de la session en fin de partie.
 
     navigate("/results");

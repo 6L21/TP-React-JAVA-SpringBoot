@@ -11,13 +11,17 @@ function HomeComponent(props) {
     // `GET /api/questions/categories` via `fetch` dans ce `useEffect` et
     // appeler `setCategories(...)` avec le tableau retourné. Utiliser
     // l'API Fetch et gérer les erreurs réseau.
+    fetch("/api/questions/categories")
+      .then((response) => response.json())
+      .then((data) => setCategories(data))
+      .catch((error) => console.error("Error fetching categories:", error));
   }, []);
 
   const handleStart = () => {
     const name = nameInput.trim() || "Player";
     sessionStorage.setItem("playerName", name);
     // TODO (Level 2): Transmettre le `selectedCategory` au moment du démarrage
-    // en appelant la callback `onStart(name, selectedCategory)` fournie par l'app.
+    // en appelant la callback `onStart(name, selectedCategory)` fournie par l'app.    
     if (onStart) onStart(name, selectedCategory);
   };
 

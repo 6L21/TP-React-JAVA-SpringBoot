@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Collections;
 
 /**
  * Service pour la logique métier des questions.
@@ -28,21 +27,15 @@ public class QuizService {
 
     @Transactional(readOnly = true)
     public List<Question> getQuestionsByCategory(String category) {
-      // TODO (Level 2): Retourner les questions pour la `category` fournie.
-      // Utiliser `questionRepository.findByCategoryOrderByOrderIndexAsc(category)`
-      // pour filtrer et ordonner ; si `category` est null/blank, retourner toutes
-      // les questions. Pour l'exercice, conserver un comportement sûr :
-      // retourner toutes les questions (comportement par défaut).
-      return getAllQuestions();
+      if (category == null || category.isBlank()){
+        return getAllQuestions();
+      }
+      return questionRepository.findByCategoryOrderByOrderIndexAsc(category);
     }
 
     @Transactional(readOnly = true)
     public List<String> getCategories() {
-      // TODO (Level 2): Retourner la liste distincte des catégories.
-      // Implémenter en invoquant `questionRepository.findDistinctCategories()`
-      // qui doit être annotée avec `@Query` (JPQL) pour obtenir les catégories.
-      // Pour l'instant, retourner une liste vide comme valeur sûre.
-      return Collections.emptyList();
+      return questionRepository.findDistinctCategories();
     }
 
   @Transactional(readOnly = true)
